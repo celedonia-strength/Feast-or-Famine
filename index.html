@@ -1279,7 +1279,7 @@
         <!-- Booking Form -->
         <div class="contact-form slide-right" style="transition-delay:.2s">
           <h3>Booking Inquiry</h3>
-          <form id="bookingForm" novalidate>
+          <form id="bookingForm" action="https://formspree.io/f/mdeznvpe" method="POST" novalidate>
 
             <div class="form-2col">
               <div class="form-group">
@@ -1337,7 +1337,7 @@
             <!-- Spam trap: hidden from people, bots fill it in -->
             <div class="form-hp" aria-hidden="true">
               <label for="botcheck">Leave this empty</label>
-              <input type="checkbox" id="botcheck" name="botcheck" tabindex="-1" autocomplete="off">
+              <input type="text" id="botcheck" name="_gotcha" tabindex="-1" autocomplete="off">
             </div>
 
             <button type="submit" class="btn-submit" id="submitBtn">Send Inquiry</button>
@@ -1420,10 +1420,8 @@
 
 
     /* ---- Booking form ----
-       To deliver inquiries straight to the inbox, create a free access key at https://web3forms.com
-       using the shop email and paste it below. Until then, submitting opens the visitor's email app
-       with the inquiry pre-filled and addressed to the shop. */
-    const WEB3FORMS_KEY = '';
+       Submissions are delivered by Formspree (form mdeznvpe) to the email on the Formspree account. */
+    const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mdeznvpe';
     const SHOP_EMAIL = 'feastorfamine@gmail.com';
     const SHOP_PHONE = '(360) 324-7661';
 
@@ -1445,7 +1443,7 @@
 
     form.addEventListener('submit', async e => {
       e.preventDefault();
-      if (document.getElementById('botcheck').checked) return;
+      if (document.getElementById('botcheck').value) return;
 
       const invalid = requiredFields.filter(el => !fieldValid(el));
       requiredFields.forEach(el => {
@@ -1462,40 +1460,29 @@
       const val = id => document.getElementById(id).value.trim();
       const label = id => { const s = document.getElementById(id); return s.selectedIndex > 0 ? s.options[s.selectedIndex].text : 'No preference'; };
       const name = `${val('fname')} ${val('lname')}`;
-      const details = [
-        `Name: ${name}`,
-        `Email: ${val('email')}`,
-        `Phone: ${val('phone') || 'Not provided'}`,
-        `Service: ${label('service')}`,
-        `Preferred artist: ${label('artist')}`,
-        '',
-        val('message') || '(No details provided)'
-      ].join('\n');
-
-      if (!WEB3FORMS_KEY) {
-        const subject = `Booking inquiry: ${label('service')} — ${name}`;
-        window.location.href = `mailto:${SHOP_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(details)}`;
-        showStatus(`Your email app should open with your inquiry filled in. Just hit send. If nothing opened, email us at <a href="mailto:${SHOP_EMAIL}">${SHOP_EMAIL}</a> or call <a href="tel:+13603247661">${SHOP_PHONE}</a>.`);
-        return;
-      }
 
       submitBtn.disabled = true;
       submitBtn.textContent = 'Sending…';
       showStatus('');
       try {
-        const res = await fetch('https://api.web3forms.com/submit', {
+        const res = await fetch(FORMSPREE_ENDPOINT, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({
-            access_key: WEB3FORMS_KEY,
-            subject: `New booking inquiry: ${label('service')} — ${name}`,
-            from_name: 'Feast or Famine website',
-            name, email: val('email'), phone: val('phone'),
-            service: label('service'), artist: label('artist'), message: val('message')
+            _subject: `New booking inquiry: ${label('service')} — ${name}`,
+            name,
+            email: val('email'),
+            phone: val('phone') || 'Not provided',
+            service: label('service'),
+            artist: label('artist'),
+            message: val('message') || '(No details provided)'
           })
         });
         const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.success) throw new Error(data.message || `HTTP ${res.status}`);
+        if (!res.ok || data.ok === false) {
+          const reason = Array.isArray(data.errors) && data.errors.length ? data.errors.map(er => er.message).join(' ') : '';
+          throw new Error(reason || `HTTP ${res.status}`);
+        }
         submitBtn.textContent = 'Inquiry Sent ✓';
         submitBtn.classList.add('sent');
         showStatus('Thanks! We got your inquiry and will be in touch soon.');
@@ -1503,6 +1490,7 @@
       } catch (err) {
         submitBtn.disabled = false;
         submitBtn.textContent = 'Send Inquiry';
+        console.error('Booking form submission failed:', err);
         showStatus(`Sorry, your inquiry didn't go through. Please try again. ${fallbackHelp}`, true);
       }
     });
