@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Services | Feast or Famine Tattoo</title>
   <meta name="description" content="Tattoo and piercing services at Feast or Famine Tattoo in Olympia, WA — custom tattoos, cover-ups, touch-ups, walk-ins, and professional piercings.">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="brand_assets/web/favicon-32.png">
+  <link rel="apple-touch-icon" href="brand_assets/web/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Feast or Famine Tattoo">
+  <meta property="og:title" content="Services | Feast or Famine Tattoo">
+  <meta property="og:description" content="Tattoo and piercing services at Feast or Famine Tattoo in Olympia, WA — custom tattoos, cover-ups, touch-ups, walk-ins, and professional piercings.">
+  <meta property="og:url" content="https://feast-or-famine.vercel.app/services.html">
+  <meta property="og:image" content="https://feast-or-famine.vercel.app/brand_assets/web/ShopHero.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -50,7 +60,7 @@
     .page-hero {
       padding: 10rem 0 5rem;
       text-align: center;
-      background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.55)), url('brand_assets/tattoo-owl-chest-piece.png') center 30% / cover no-repeat;
+      background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.55)), url('brand_assets/web/tattoo-owl-chest-piece.jpg') center 30% / cover no-repeat;
       border-bottom: 1px solid var(--border-subtle);
     }
     .page-hero h1 {
@@ -69,6 +79,12 @@
       max-width: 520px;
       margin: 1.5rem auto 0;
     }
+
+    /* INTRO */
+    #approach { background: #0C0C0C; padding: 6rem 0; border-bottom: 1px solid var(--border-subtle); }
+    #approach .section-header { margin-bottom: 2rem; }
+    .section-intro { max-width: 720px; margin: 0 auto; text-align: center; font-size: 1rem; font-weight: 300; line-height: 1.85; opacity: 0.78; }
+    #piercing-services .section-intro { margin-bottom: 3.5rem; }
 
     /* SERVICES GRID */
     #tattoo-services { background: var(--bg); padding: 6rem 0; }
@@ -104,8 +120,8 @@
     .service-card:hover::before { height: 100%; }
     .service-dash { width: 2rem; height: 2px; background: var(--gold); margin-bottom: 1.5rem; }
 
-    .nikki-photo-panel { overflow: hidden; border: 1px solid var(--border); align-self: start; max-height: 420px; }
-    .nikki-photo-panel img { width: 100%; height: 420px; object-fit: cover; object-position: center 15%; display: block; }
+    .piercer-photo-panel { overflow: hidden; border: 1px solid var(--border); align-self: start; max-height: 420px; }
+    .piercer-photo-panel img { width: 100%; height: 420px; object-fit: cover; object-position: center 45%; display: block; }
     .service-card h3 { font-family: 'Bebas Neue', cursive; font-size: 2rem; color: var(--white); letter-spacing: 0.05em; line-height: 1; margin-bottom: 0.8rem; }
     .service-card p { font-size: 0.88rem; font-weight: 300; line-height: 1.75; opacity: 0.72; max-width: 320px; }
 
@@ -128,6 +144,21 @@
       #piercing-services .service-card:only-child { max-width: 640px; }
     }
 
+    /* BODY MOD SERVICES (3 cards stack until desktop, then sit in one row) */
+    .mods-grid { margin-bottom: 3rem; }
+    @media (min-width: 600px) {
+      .mods-grid { grid-template-columns: 1fr; }
+      .mods-grid .service-card,
+      .mods-grid .service-card:nth-child(even) { border-right: none; border-bottom: 1px solid var(--border); }
+      .mods-grid .service-card:last-child { border-bottom: none; }
+    }
+    @media (min-width: 1024px) {
+      .mods-grid { grid-template-columns: repeat(3, 1fr); }
+      .mods-grid .service-card,
+      .mods-grid .service-card:nth-child(even) { border-right: 1px solid var(--border); border-bottom: none; }
+      .mods-grid .service-card:last-child { border-right: none; }
+    }
+
     /* CTA */
     .cta-section { background: var(--bg); padding: 5rem 0; text-align: center; border-top: 1px solid var(--border-subtle); }
     .cta-section h2 { font-family: 'Bebas Neue', cursive; font-size: clamp(2.5rem,5vw,4rem); color: var(--white); letter-spacing: 0.06em; margin-bottom: 1rem; }
@@ -138,18 +169,28 @@
     /* FOOTER */
     footer { background: #060606; border-top: 1px solid var(--border-subtle); padding: 3rem 1.5rem; text-align: center; }
     .footer-logo { font-family: 'Bebas Neue', cursive; font-size: 1.65rem; color: var(--gold); letter-spacing: 0.12em; margin-bottom: 0.4rem; }
-    .footer-sub { font-size: 0.78rem; font-weight: 300; color: var(--body); opacity: 0.3; letter-spacing: 0.15em; margin-bottom: 1.75rem; }
+    .footer-sub { font-size: 0.78rem; font-weight: 300; color: var(--body); opacity: 0.5; letter-spacing: 0.15em; margin-bottom: 1.75rem; }
     .footer-rule { width: 2rem; height: 1px; background: var(--border); margin: 0 auto 1.75rem; }
     .footer-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 2rem; }
     .footer-nav a { font-family: 'Barlow', sans-serif; font-variant: small-caps; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--body); opacity: 0.38; transition: opacity 0.2s; }
     .footer-nav a:hover { opacity: 0.9; }
-    .footer-copy { font-size: 0.7rem; color: var(--body); opacity: 0.22; letter-spacing: 0.1em; }
+    .footer-social { display: flex; justify-content: center; gap: 1.25rem; margin-bottom: 1.75rem; }
+    .footer-social a { display: inline-flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; border: 1px solid var(--border); border-radius: 50%; color: var(--gold); opacity: 0.7; transition: opacity 0.2s, border-color 0.2s; }
+    .footer-social a:hover { opacity: 1; border-color: var(--gold); }
+    .footer-social svg { width: 16px; height: 16px; fill: currentColor; }
+    .footer-copy { font-size: 0.7rem; color: var(--body); opacity: 0.45; letter-spacing: 0.1em; }
+
+    /* Bigger tap areas for small links on touch screens (padding offset by negative margin, so layout is unchanged) */
+    @media (max-width: 767px) {
+      .footer-nav a, .artist-ig, .info-text a, .faq-answer a, .service-card a { padding-block: 0.75rem; margin-block: -0.75rem; }
+      .footer-nav a, .info-text a, .faq-answer a, .service-card a { display: inline-block; }
+    }
   </style>
 </head>
 <body>
 
   <nav id="nav" role="navigation" aria-label="Main">
-    <a class="nav-logo" href="index.html"><img src="brand_assets/image (1).png" alt="Feast or Famine Tattoo" style="height:46px;width:auto;display:block;"></a>
+    <a class="nav-logo" href="index.html"><img src="brand_assets/web/image-1.png" alt="Feast or Famine Tattoo" style="height:46px;width:auto;display:block;"></a>
     <ul class="nav-links" role="list">
       <li><a href="index.html">Home</a></li>
       <li><a href="services.html" class="active">Services</a></li>
@@ -166,7 +207,7 @@
     <a href="index.html" class="m-link">Home</a>
     <a href="services.html"      class="m-link">Services</a>
     <a href="shop.html"          class="m-link">Merchandise</a>
-    <a href="faq.html"           class="m-link">FAQ</a>
+    <a href="faq.html"           class="m-link">FAQ's</a>
     <a href="index.html#contact" class="m-link">Book a Consultation</a>
   </div>
 
@@ -175,9 +216,22 @@
     <div class="container">
       <p class="label">What We Do</p>
       <h1>Our Services</h1>
-      <p>Custom work, cover-ups, touch-ups, walk-ins, and professional piercings — all under one roof in Olympia, Washington.</p>
+      <p>Custom work, cover-ups, touch-ups, walk-ins, professional piercing, and body modification — all under one roof in Olympia, Washington.</p>
     </div>
   </div>
+
+
+  <!-- APPROACH -->
+  <section id="approach">
+    <div class="container">
+      <div class="section-header fade-up">
+        <p class="label">Our Approach</p>
+        <h2>Craftsmanship, Safety, and Expression</h2>
+        <div class="gold-rule"></div>
+      </div>
+      <p class="section-intro fade-up">Every great tattoo and body modification begins with a conversation. During your one-on-one consultation, we collaborate closely with you to bring your unique vision to life. Our artists are deeply passionate, highly experienced, and dedicated to their craft. Whether you are looking for a small, minimalist design or a large-scale custom piece, we design every tattoo with longevity in mind, ensuring it withstands the test of time.</p>
+    </div>
+  </section>
 
 
   <!-- TATTOO SERVICES -->
@@ -224,23 +278,46 @@
   <section id="piercing-services">
     <div class="container">
       <div class="section-header fade-up">
-        <p class="label">Piercings</p>
-        <h2>Professional Piercings</h2>
+        <p class="label">Piercing &amp; Body Mods</p>
+        <h2>Advanced Body Modification &amp; Piercing</h2>
         <div class="gold-rule"></div>
+      </div>
+      <p class="section-intro fade-up">Beyond tattooing, we house a dedicated specialist in advanced body piercing and extreme body modification. We provide expert, highly specialized services, including:</p>
+
+      <div class="services-grid mods-grid">
+
+        <div class="service-card fade-up">
+          <div class="service-dash"></div>
+          <h3>Precision Piercing</h3>
+          <p>Expert placement using top-tier, implant-grade jewelry.</p>
+        </div>
+
+        <div class="service-card fade-up" style="transition-delay:.08s">
+          <div class="service-dash"></div>
+          <h3>Extreme Modifications</h3>
+          <p>Professional tongue splitting, scarification, and custom procedures.</p>
+        </div>
+
+        <div class="service-card fade-up" style="transition-delay:.16s">
+          <div class="service-dash"></div>
+          <h3>Body Suspension</h3>
+          <p>Safe, structurally sound, and experienced suspension sessions.</p>
+        </div>
+
       </div>
 
       <div class="services-grid">
 
         <div class="service-card fade-up">
           <div class="service-dash"></div>
-          <h3>Piercings by Nikki</h3>
-          <p>Safe, precise, and welcoming — Nikki provides professional piercing services for clients of all ages. From ear piercings and facial work to more advanced placements, every session prioritizes aseptic technique, your comfort, and long-term healing. Whether it's your first piercing or your tenth, Nikki makes the experience calm and positive.</p>
+          <h3>The Shwayze Experience</h3>
+          <p>Led by Shwayze, our studio prioritizes a clean, professional, and strictly sterile environment for all clients. Whether you are walking in for your very first piercing or an advanced body modification, Shwayze ensures a comfortable, safe, and truly one-of-a-kind experience.</p>
           <br>
-          <a href="artists/nikki.html" style="font-family:'Barlow',sans-serif;font-variant:small-caps;font-size:0.72rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);opacity:0.82;transition:opacity 0.2s;">View Nikki's Work &rarr;</a>
+          <a href="artists/shwayze.html" style="font-family:'Barlow',sans-serif;font-variant:small-caps;font-size:0.72rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);opacity:0.82;transition:opacity 0.2s;">View Shwayze's Work &rarr;</a>
         </div>
 
-        <div class="nikki-photo-panel">
-          <img src="brand_assets/Nikki%20Headshot.png" alt="Nikki">
+        <div class="piercer-photo-panel">
+          <img loading="lazy" decoding="async" src="brand_assets/web/ShwayzeHero.jpg" alt="Shwayze piercing a client">
         </div>
 
       </div>
@@ -250,8 +327,8 @@
 
   <section class="cta-section fade-up">
     <div class="container">
-      <h2>Ready to Book?</h2>
-      <p>Reach out to schedule a consultation, or walk in when the schedule allows. We'd love to work with you.</p>
+      <h2>Ready to Begin?</h2>
+      <p>We are always happy to answer your questions and guide you through the process.</p>
       <a href="index.html#contact" class="btn-gold">Get in Touch</a>
     </div>
   </section>
@@ -265,9 +342,17 @@
       <a href="index.html">Home</a>
       <a href="services.html">Services</a>
       <a href="shop.html">Merchandise</a>
-      <a href="index.html#contact">Contact</a>
+      <a href="faq.html">FAQ's</a>
       <a href="index.html#contact">Book Now</a>
     </nav>
+    <div class="footer-social">
+      <a href="https://www.instagram.com/feastorfaminetattoo" target="_blank" rel="noopener noreferrer" aria-label="Feast or Famine Tattoo on Instagram">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+      </a>
+      <a href="https://www.tiktok.com/@feastorfaminetattoo" target="_blank" rel="noopener noreferrer" aria-label="Feast or Famine Tattoo on TikTok">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+      </a>
+    </div>
     <p class="footer-copy">&copy; 2026 Feast or Famine Tattoo. All rights reserved.</p>
   </footer>
 

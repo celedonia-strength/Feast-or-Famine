@@ -2,3 +2,9 @@
 **/.DS_Store
 *.bak
 Skills/
+node_modules/
+temporary screenshots/
+
+# Private business documents — never publish these to the public repo
+brand_assets/*.docx
+brand_assets/*.pdf

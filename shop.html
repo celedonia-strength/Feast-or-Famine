@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Merch | Feast or Famine Tattoo</title>
   <meta name="description" content="Official Feast or Famine Tattoo merchandise. Hoodies, tees, hats, and more — available in-store at our Olympia, WA location.">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="brand_assets/web/favicon-32.png">
+  <link rel="apple-touch-icon" href="brand_assets/web/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Feast or Famine Tattoo">
+  <meta property="og:title" content="Merch | Feast or Famine Tattoo">
+  <meta property="og:description" content="Official Feast or Famine Tattoo merchandise. Hoodies, tees, hats, and more — available in-store at our Olympia, WA location.">
+  <meta property="og:url" content="https://feast-or-famine.vercel.app/shop.html">
+  <meta property="og:image" content="https://feast-or-famine.vercel.app/brand_assets/web/ShopHero.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -62,14 +72,13 @@
 
     /* HERO */
     .shop-hero { position: relative; height: 62vh; min-height: 480px; display: flex; align-items: flex-end; overflow: hidden; background-color: #050505; }
-    .shop-hero-bg { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.68) 0%, rgba(0,0,0,0.52) 100%), url('brand_assets/tattoo-graffiti-lettering.png') center / cover no-repeat; transition: transform 0.1s linear; }
+    .shop-hero-bg { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.68) 0%, rgba(0,0,0,0.52) 100%), url('brand_assets/web/ShopHero.jpg') center 32% / cover no-repeat; transition: transform 0.1s linear; }
     .shop-hero-content { position: relative; z-index: 1; padding: 3rem 2rem 3.5rem; max-width: 1280px; width: 100%; margin: 0 auto; }
     .shop-hero-content .label  { animation: heroFadeUp 0.7s cubic-bezier(0.22,1,0.36,1) 0.15s both; }
     .shop-hero-name            { animation: heroFadeUp 0.8s cubic-bezier(0.22,1,0.36,1) 0.28s both; }
     .shop-hero-sub             { animation: heroFadeUp 0.8s cubic-bezier(0.22,1,0.36,1) 0.42s both; }
     @media (max-width: 639px) {
       .shop-hero { height: 52vh; min-height: 320px; align-items: flex-end; }
-      .shop-hero-bg { background: radial-gradient(ellipse at 60% 40%, rgba(201,168,76,0.07) 0%, transparent 65%), linear-gradient(160deg, #0e0e0e 0%, #060606 100%); /* placeholder — replace with shop hero image */ }
       .shop-hero-bg::after { display: none; }
       .shop-hero-content { padding: 1.5rem 1.5rem 2rem; }
     }
@@ -244,18 +253,28 @@
     /* FOOTER */
     footer { background: #060606; border-top: 1px solid var(--border-subtle); padding: 3rem 1.5rem; text-align: center; }
     .footer-logo { font-family: 'Bebas Neue', cursive; font-size: 1.65rem; color: var(--gold); letter-spacing: 0.12em; margin-bottom: 0.4rem; }
-    .footer-sub { font-size: 0.78rem; font-weight: 300; color: var(--body); opacity: 0.3; letter-spacing: 0.15em; margin-bottom: 1.75rem; }
+    .footer-sub { font-size: 0.78rem; font-weight: 300; color: var(--body); opacity: 0.5; letter-spacing: 0.15em; margin-bottom: 1.75rem; }
     .footer-rule { width: 2rem; height: 1px; background: var(--border); margin: 0 auto 1.75rem; }
     .footer-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 2rem; }
     .footer-nav a { font-family: 'Barlow', sans-serif; font-variant: small-caps; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--body); opacity: 0.38; transition: opacity 0.2s; }
     .footer-nav a:hover { opacity: 0.9; }
-    .footer-copy { font-size: 0.7rem; color: var(--body); opacity: 0.22; letter-spacing: 0.1em; }
+    .footer-social { display: flex; justify-content: center; gap: 1.25rem; margin-bottom: 1.75rem; }
+    .footer-social a { display: inline-flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; border: 1px solid var(--border); border-radius: 50%; color: var(--gold); opacity: 0.7; transition: opacity 0.2s, border-color 0.2s; }
+    .footer-social a:hover { opacity: 1; border-color: var(--gold); }
+    .footer-social svg { width: 16px; height: 16px; fill: currentColor; }
+    .footer-copy { font-size: 0.7rem; color: var(--body); opacity: 0.45; letter-spacing: 0.1em; }
+
+    /* Bigger tap areas for small links on touch screens (padding offset by negative margin, so layout is unchanged) */
+    @media (max-width: 767px) {
+      .footer-nav a, .artist-ig, .info-text a, .faq-answer a, .service-card a { padding-block: 0.75rem; margin-block: -0.75rem; }
+      .footer-nav a, .info-text a, .faq-answer a, .service-card a { display: inline-block; }
+    }
   </style>
 </head>
 <body>
 
   <nav id="nav" role="navigation" aria-label="Main">
-    <a class="nav-logo" href="index.html"><img src="brand_assets/image (1).png" alt="Feast or Famine Tattoo" style="height:56px;width:auto;display:block;"></a>
+    <a class="nav-logo" href="index.html"><img src="brand_assets/web/image-1.png" alt="Feast or Famine Tattoo" style="height:56px;width:auto;display:block;"></a>
     <ul class="nav-links" role="list">
       <li><a href="index.html">Home</a></li>
       <li><a href="services.html">Services</a></li>
@@ -272,7 +291,7 @@
     <a href="index.html" class="m-link">Home</a>
     <a href="services.html" class="m-link">Services</a>
     <a href="shop.html" class="m-link">Merchandise</a>
-    <a href="faq.html" class="m-link">FAQ</a>
+    <a href="faq.html" class="m-link">FAQ's</a>
     <a href="index.html#contact" class="m-link">Book a Consultation</a>
   </div>
 
@@ -302,7 +321,7 @@
 
         <div class="merch-card fade-up">
           <div class="merch-img merch-img--portrait">
-            <img src="brand_assets/11x14Print1.JPG" alt="11x14 Art Print No. 1">
+            <img loading="lazy" decoding="async" src="brand_assets/web/11x14Print1.jpg" alt="11x14 Art Print No. 1">
           </div>
           <div class="merch-body">
             <p class="merch-category">Art Prints</p>
@@ -316,7 +335,7 @@
 
         <div class="merch-card fade-up" style="transition-delay:.07s">
           <div class="merch-img merch-img--portrait">
-            <img src="brand_assets/11x14Print2.JPG" alt="11x14 Art Print No. 2">
+            <img loading="lazy" decoding="async" src="brand_assets/web/11x14Print2.jpg" alt="11x14 Art Print No. 2">
           </div>
           <div class="merch-body">
             <p class="merch-category">Art Prints</p>
@@ -330,7 +349,7 @@
 
         <div class="merch-card fade-up" style="transition-delay:.14s">
           <div class="merch-img merch-img--portrait">
-            <img src="brand_assets/11x14Print3.JPG" alt="11x14 Art Print No. 3">
+            <img loading="lazy" decoding="async" src="brand_assets/web/11x14Print3.jpg" alt="11x14 Art Print No. 3">
           </div>
           <div class="merch-body">
             <p class="merch-category">Art Prints</p>
@@ -344,7 +363,7 @@
 
         <div class="merch-card fade-up" style="transition-delay:.21s">
           <div class="merch-img">
-            <img src="brand_assets/10x10Print.JPG" alt="10x10 Art Print">
+            <img loading="lazy" decoding="async" src="brand_assets/web/10x10Print.jpg" alt="10x10 Art Print">
           </div>
           <div class="merch-body">
             <p class="merch-category">Art Prints</p>
@@ -358,7 +377,7 @@
 
         <div class="merch-card fade-up" style="transition-delay:.35s">
           <div class="merch-img">
-            <img src="brand_assets/12x12Print.jpeg" alt="12x12 Art Print">
+            <img loading="lazy" decoding="async" src="brand_assets/web/12x12Print.jpg" alt="12x12 Art Print">
           </div>
           <div class="merch-body">
             <p class="merch-category">Art Prints</p>
@@ -372,7 +391,7 @@
 
         <div class="merch-card fade-up" style="transition-delay:.42s">
           <div class="merch-img merch-img--portrait">
-            <img src="brand_assets/Bandana1.jpg" alt="Feast or Famine Bandana - Sacred Heart">
+            <img loading="lazy" decoding="async" src="brand_assets/web/Bandana1.jpg" alt="Feast or Famine Bandana - Sacred Heart">
           </div>
           <div class="merch-body">
             <p class="merch-category">Bandanas</p>
@@ -386,7 +405,7 @@
 
         <div class="merch-card fade-up" style="transition-delay:.49s">
           <div class="merch-img merch-img--portrait">
-            <img src="brand_assets/Bandana2.jpg" alt="Feast or Famine Bandana - Wolf">
+            <img loading="lazy" decoding="async" src="brand_assets/web/Bandana2.jpg" alt="Feast or Famine Bandana - Wolf">
           </div>
           <div class="merch-body">
             <p class="merch-category">Bandanas</p>
@@ -400,7 +419,7 @@
 
         <div class="merch-card fade-up" style="transition-delay:.56s">
           <div class="merch-img merch-img--portrait">
-            <img src="brand_assets/FOFShirt/IMG_7822.jpg" alt="Feast or Famine T-Shirt">
+            <img loading="lazy" decoding="async" src="brand_assets/web/FOFShirt-IMG_7822.jpg" alt="Feast or Famine T-Shirt">
           </div>
           <div class="merch-body">
             <p class="merch-category">Apparel</p>
@@ -435,8 +454,17 @@
       <a href="index.html">Home</a>
       <a href="services.html">Services</a>
       <a href="shop.html">Merchandise</a>
+      <a href="faq.html">FAQ's</a>
       <a href="index.html#contact">Book Now</a>
     </nav>
+    <div class="footer-social">
+      <a href="https://www.instagram.com/feastorfaminetattoo" target="_blank" rel="noopener noreferrer" aria-label="Feast or Famine Tattoo on Instagram">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+      </a>
+      <a href="https://www.tiktok.com/@feastorfaminetattoo" target="_blank" rel="noopener noreferrer" aria-label="Feast or Famine Tattoo on TikTok">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+      </a>
+    </div>
     <p class="footer-copy">&copy; 2026 Feast or Famine Tattoo. All rights reserved.</p>
   </footer>
 
